@@ -1,0 +1,161 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'landing.title'|trans }}{% endblock %}
+
+{% block body %}
+    {% set current_locale = app.request.locale %}
+    {% set next_locale = current_locale == 'pl' ? 'en' : 'pl' %}
+    {% set show_banner = cookie_consent() is null %}
+
+    <header class="wx-header">
+        <div class="wx-container wx-header__inner">
+            <a href="{{ path('app_home') }}" class="wx-brand">
+                <span class="wx-brand__mark" aria-hidden="true">
+                    <span class="material-symbols-outlined">bar_chart</span>
+                </span>
+                <span class="wx-brand__name">{{ 'app.name'|trans }}</span>
+            </a>
+
+            <nav class="wx-header__actions" aria-label="{{ 'app.name'|trans }}">
+                <form action="{{ path('app_set_locale') }}" method="post" class="wx-inline-form">
+                    <input type="hidden" name="locale" value="{{ next_locale }}">
+                    <button
+                        type="submit"
+                        id="lang-toggle"
+                        class="wx-btn wx-btn--subtle wx-btn--compact"
+                        aria-label="{{ 'nav.lang_aria'|trans }}"
+                    >
+                        {{ current_locale == 'pl' ? 'PL | EN' : 'EN | PL' }}
+                    </button>
+                </form>
+
+                <button
+                    type="button"
+                    id="theme-toggle"
+                    class="wx-btn wx-btn--subtle wx-btn--icon"
+                    aria-label="{{ 'nav.theme_aria'|trans }}"
+                    data-controller="theme"
+                    data-theme-url-value="{{ path('app_set_theme') }}"
+                    data-action="theme#toggle"
+                >
+                    <span class="material-symbols-outlined" data-theme-target="icon" aria-hidden="true">dark_mode</span>
+                </button>
+
+                <a href="/login" class="wx-btn wx-btn--primary wx-btn--compact wx-btn--header-login">
+                    {{ 'nav.login'|trans }}
+                </a>
+                <a href="/register" class="wx-btn wx-btn--primary wx-hide-mobile">
+                    {{ 'nav.register'|trans }}
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wx-container wx-main{% if show_banner %} wx-main--with-banner{% endif %}">
+        <section class="wx-hero" aria-labelledby="hero-title">
+            <div class="wx-hero__copy">
+                <h1 id="hero-title" class="wx-hero__title">{{ 'landing.hero_title'|trans }}</h1>
+                <p class="wx-hero__lead wx-hero__lead--mobile">{{ 'landing.hero_subtitle_mobile'|trans }}</p>
+                <p class="wx-hero__lead wx-hero__lead--desktop">{{ 'landing.hero_subtitle_desktop'|trans }}</p>
+
+                <div class="wx-hero__actions">
+                    <a href="/register" class="wx-btn wx-btn--primary wx-btn--block">
+                        {{ 'landing.cta_primary'|trans }}
+                    </a>
+                    <a href="/login" class="wx-btn wx-btn--secondary wx-btn--block">
+                        {{ 'landing.cta_secondary'|trans }}
+                    </a>
+                </div>
+            </div>
+
+            <div class="wx-chart-card">
+                <div class="wx-chart-card__header">
+                    <div>
+                        <span class="wx-chart-card__eyebrow">{{ 'landing.chart_eyebrow'|trans }}</span>
+                        <p class="wx-chart-card__title">{{ 'landing.chart_title'|trans }}</p>
+                    </div>
+                    <span class="wx-badge-volt wx-badge-volt--mobile">{{ 'landing.chart_badge_mobile'|trans }}</span>
+                    <span class="wx-badge-volt wx-badge-volt--desktop">{{ 'landing.chart_badge_desktop'|trans }}</span>
+                </div>
+
+                {# Mobile compact sparkline #}
+                <svg viewBox="0 0 300 90" class="wx-chart-svg wx-chart-svg--mobile" role="img" aria-label="{{ 'landing.chart_aria'|trans }}">
+                    <line x1="0" y1="20" x2="300" y2="20" class="wx-chart-grid-line" stroke-dasharray="4 4"></line>
+                    <line x1="0" y1="50" x2="300" y2="50" class="wx-chart-grid-line" stroke-dasharray="4 4"></line>
+                    <line x1="0" y1="80" x2="300" y2="80" class="wx-chart-grid-line" stroke-dasharray="4 4"></line>
+                    <polyline fill="none" stroke="currentColor" stroke-width="3" points="10,72 60,64 115,58 170,44 225,36 285,22"></polyline>
+                    <circle cx="10" cy="72" r="3.5" fill="currentColor"></circle>
+                    <circle cx="60" cy="64" r="3.5" fill="currentColor"></circle>
+                    <circle cx="115" cy="58" r="3.5" fill="currentColor"></circle>
+                    <circle cx="170" cy="44" r="3.5" fill="currentColor"></circle>
+                    <circle cx="225" cy="36" r="3.5" fill="currentColor"></circle>
+                    <circle cx="285" cy="22" r="4.5" class="wx-chart-dot-end" stroke-width="2"></circle>
+                </svg>
+
+                {# Desktop detailed preview chart with goal line #}
+                <svg viewBox="0 0 480 210" class="wx-chart-svg wx-chart-svg--desktop" role="img" aria-label="{{ 'landing.chart_aria'|trans }}">
+                    <line x1="36" y1="30" x2="460" y2="30" class="wx-chart-grid-line"></line>
+                    <line x1="36" y1="75" x2="460" y2="75" class="wx-chart-grid-line"></line>
+                    <line x1="36" y1="120" x2="460" y2="120" class="wx-chart-grid-line"></line>
+                    <line x1="36" y1="165" x2="460" y2="165" class="wx-chart-grid-line"></line>
+                    <line x1="36" y1="42" x2="460" y2="42" class="wx-chart-goal-line" stroke-width="1.5" stroke-dasharray="6 4"></line>
+                    <text x="42" y="36" class="wx-chart-label">{{ 'landing.chart_goal_label'|trans }}</text>
+                    <polygon class="wx-chart-area" points="48,158 128,142 208,126 288,108 368,86 448,68 448,175 48,175"></polygon>
+                    <polyline fill="none" stroke="currentColor" stroke-width="3" points="48,158 128,142 208,126 288,108 368,86 448,68"></polyline>
+                    <circle cx="48" cy="158" r="4" fill="currentColor"></circle>
+                    <circle cx="128" cy="142" r="4" fill="currentColor"></circle>
+                    <circle cx="208" cy="126" r="4" fill="currentColor"></circle>
+                    <circle cx="288" cy="108" r="4" fill="currentColor"></circle>
+                    <circle cx="368" cy="86" r="4" fill="currentColor"></circle>
+                    <circle cx="448" cy="68" r="5.5" class="wx-chart-dot-end" stroke-width="2.5"></circle>
+                    <text x="40" y="195" class="wx-chart-axis-label">20.09</text>
+                    <text x="235" y="195" class="wx-chart-axis-label">01.11</text>
+                    <text x="425" y="195" class="wx-chart-axis-label">18.12</text>
+                </svg>
+            </div>
+        </section>
+
+        <section class="wx-features" aria-label="{{ 'landing.features_aria'|trans }}">
+            <h2 class="wx-section-title wx-section-title--mobile">{{ 'landing.features_title_mobile'|trans }}</h2>
+            <h2 class="wx-section-title wx-section-title--desktop">{{ 'landing.features_title_desktop'|trans }}</h2>
+
+            <div class="wx-features__grid">
+                <article class="wx-feature-card">
+                    <header class="wx-feature-card__header">
+                        <h3 class="wx-feature-card__title">{{ 'landing.feature_1_title'|trans }}</h3>
+                        <span class="wx-feature-card__icon wx-feature-card__icon--volt" aria-hidden="true">
+                            <span class="material-symbols-outlined">edit_note</span>
+                        </span>
+                    </header>
+                    <p class="wx-feature-card__body">{{ 'landing.feature_1_body'|trans }}</p>
+                </article>
+
+                <article class="wx-feature-card">
+                    <header class="wx-feature-card__header">
+                        <h3 class="wx-feature-card__title">{{ 'landing.feature_2_title'|trans }}</h3>
+                        <span class="wx-feature-card__icon wx-feature-card__icon--volt" aria-hidden="true">
+                            <span class="material-symbols-outlined">show_chart</span>
+                        </span>
+                    </header>
+                    <p class="wx-feature-card__body">{{ 'landing.feature_2_body'|trans }}</p>
+                </article>
+
+                <article class="wx-feature-card">
+                    <header class="wx-feature-card__header">
+                        <h3 class="wx-feature-card__title">{{ 'landing.feature_3_title'|trans }}</h3>
+                        <span class="wx-feature-card__icon wx-feature-card__icon--volt" aria-hidden="true">
+                            <span class="material-symbols-outlined">local_fire_department</span>
+                        </span>
+                    </header>
+                    <p class="wx-feature-card__body">{{ 'landing.feature_3_body'|trans }}</p>
+                </article>
+            </div>
+        </section>
+
+        <footer class="wx-footer">
+            <span class="wx-footer__copy--mobile">{{ 'app.copyright'|trans }}</span>
+            <span class="wx-footer__copy--desktop">{{ 'app.copyright_desktop'|trans }}</span>
+            <a href="{{ path('app_privacy') }}" class="wx-footer__link">{{ 'nav.privacy'|trans }}</a>
+        </footer>
+    </main>
+{% endblock %}

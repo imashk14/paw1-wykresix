@@ -1,25 +1,31 @@
+{% set resolved_locale = app.request ? app.request.locale : 'pl' %}
+{% set resolved_theme = current_theme() %}
+{% set resolved_consent = cookie_consent() %}
+
 <!DOCTYPE html>
-<html>
+<html lang="{{ resolved_locale }}"{% if resolved_theme in ['light', 'dark'] %} data-theme="{{ resolved_theme }}"{% endif %}>
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
-
+        <meta name="description" content="{% block meta_description %}{{ 'landing.meta_description'|trans }}{% endblock %}">
+        <title>{% block title %}{{ 'landing.title'|trans }}{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23FF5C1C%22/><rect x=%2214%22 y=%2234%22 width=%229%22 height=%2218%22 rx=%222%22 fill=%22%23111113%22/><rect x=%2228%22 y=%2222%22 width=%229%22 height=%2230%22 rx=%222%22 fill=%22%23111113%22/><rect x=%2242%22 y=%2212%22 width=%229%22 height=%2240%22 rx=%222%22 fill=%22%23111113%22/></svg>">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+        {% block stylesheets %}{% endblock %}
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
-
-        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphp_hot_reload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
     </head>
     <body>
-        {% block body %}{% endblock %}
+        <div class="wx-page">
+            {% block body %}{% endblock %}
+            {% if resolved_consent is null %}
+                {% include 'partials/_cookie_banner.html.twig' %}
+            {% endif %}
+        </div>
     </body>
 </html>

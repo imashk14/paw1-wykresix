@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'privacy.title'|trans }}{% endblock %}
+
+{% block body %}
+    {% set current_locale = app.request.locale %}
+    {% set next_locale = current_locale == 'pl' ? 'en' : 'pl' %}
+
+    <header class="wx-header">
+        <div class="wx-container wx-header__inner">
+            <a href="{{ path('app_home') }}" class="wx-brand">
+                <span class="wx-brand__mark" aria-hidden="true">
+                    <span class="material-symbols-outlined">bar_chart</span>
+                </span>
+                <span class="wx-brand__name">{{ 'app.name'|trans }}</span>
+            </a>
+
+            <div class="wx-header__actions">
+                <form action="{{ path('app_set_locale') }}" method="post" class="wx-inline-form">
+                    <input type="hidden" name="locale" value="{{ next_locale }}">
+                    <button type="submit" class="wx-btn wx-btn--subtle wx-btn--compact" aria-label="{{ 'nav.lang_aria'|trans }}">
+                        {{ current_locale == 'pl' ? 'PL | EN' : 'EN | PL' }}
+                    </button>
+                </form>
+                <a href="{{ path('app_home') }}" class="wx-btn wx-btn--secondary wx-btn--compact">
+                    {{ 'nav.back_home'|trans }}
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="wx-container wx-main{% if cookie_consent() is null %} wx-main--with-banner{% endif %}">
+        <article class="wx-legal-card">
+            <h1 class="wx-hero__title">{{ 'privacy.heading'|trans }}</h1>
+            <p class="wx-hero__lead">{{ 'privacy.intro'|trans }}</p>
+
+            <section class="wx-legal-section">
+                <h2>{{ 'privacy.s1_title'|trans }}</h2>
+                <p>{{ 'privacy.s1_body'|trans }}</p>
+            </section>
+
+            <section class="wx-legal-section">
+                <h2>{{ 'privacy.s2_title'|trans }}</h2>
+                <p>{{ 'privacy.s2_body'|trans }}</p>
+            </section>
+
+            <section class="wx-legal-section">
+                <h2>{{ 'privacy.s3_title'|trans }}</h2>
+                <p>{{ 'privacy.s3_body'|trans }}</p>
+            </section>
+
+            <section class="wx-legal-section">
+                <h2>{{ 'privacy.s4_title'|trans }}</h2>
+                <p>{{ 'privacy.s4_body'|trans }}</p>
+            </section>
+        </article>
+    </main>
+{% endblock %}

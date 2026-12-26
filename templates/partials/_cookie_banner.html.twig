@@ -1,0 +1,36 @@
+<aside
+    id="cookie-banner"
+    class="wx-cookie-banner"
+    role="region"
+    aria-label="{{ 'cookies.aria'|trans }}"
+    data-controller="cookie-banner"
+    data-cookie-banner-url-value="{{ path('app_set_cookie_consent') }}"
+>
+    <div class="wx-container wx-cookie-banner__inner">
+        <div class="wx-cookie-banner__content">
+            <span class="material-symbols-outlined wx-cookie-banner__icon" aria-hidden="true">cookie</span>
+            <p class="wx-cookie-banner__text">
+                {{ 'cookies.message'|trans }}
+                <a href="{{ path('app_privacy') }}" class="wx-cookie-banner__link">{{ 'nav.privacy'|trans }}</a>.
+            </p>
+        </div>
+        <div class="wx-cookie-banner__actions">
+            <button
+                type="button"
+                id="cookie-reject"
+                class="wx-btn wx-btn--secondary"
+                data-action="cookie-banner#reject"
+            >
+                {{ 'cookies.reject'|trans }}
+            </button>
+            <button
+                type="button"
+                id="cookie-accept"
+                class="wx-btn wx-btn--primary"
+                data-action="cookie-banner#accept"
+            >
+                {{ 'cookies.accept'|trans }}
+            </button>
+        </div>
+    </div>
+</aside>

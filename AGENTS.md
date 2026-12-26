@@ -60,13 +60,18 @@ Check `composer.json` and `symfony.lock` before assuming a package is installed.
 
 ## Design & Prototype Assets
 
-The following designs are just the initial ones (without brand colors and such) and therefore are subject to change. The most important things to get out of them is the general layout and feature set.
-
-- **Google Stitch Project:** `Wykresix Gym Tracker Wireframe`
+- **Finalized Design System (`Sport Editorial — Volt + Orange`):**
+  - Local copy: `.stitch/DESIGN.md` (synced with `DESIGN.md` inside the `Wykresix` Stitch project).
+  - **Light Mode:** `#FAFAFA` background, `#FFFFFF` surface, `#111113` ink, **Orange `#FF5C1C`** primary, **Volt `#D9FF00`** accent (with `#111113` dark ink), `#DC2626` error/delete only.
+  - **Dark Mode:** `#0C0C0E` background, `#151518` / `#1E1E22` surfaces, `#F7F7F8` ink, **Orange `#FF6B2B`** primary, **Volt `#D9FF00`** accent (with `#0C0C0E` dark ink), `#EF4444` error/delete only.
+  - **Typography & icons:** `Barlow Condensed` (700/800/800i) for display/headings/hero stat numerals, `Inter` (500/600/700, `tabular-nums`) for UI & metrics, `Material Symbols Outlined` for icons.
+  - **Gym-ergonomic sizing:** `72×72px` mobile quick-add `+` FAB, `52×52px` solid filled per-variable card `+` button, `56px+` desktop primary CTA, `48px` minimum height on all other controls (`60px` mobile bottom nav items).
+- **Google Stitch Project:** `Wykresix`
   - Project ID: `12872988815150337993` (`DESIGN_V2`)
-  - Design system spec: `DESIGN.md` inside the Stitch project
+  - Design system spec: `DESIGN.md` inside the Stitch project (applied across all 43 screens)
   - Active canvas nodes: **44** (1 Design System + 22 Mobile + 21 Desktop screens; 43 HTML screens total)
-- **Figma Clickable Prototype:**
+  - Navigation: `Panel` (`home`) / `Wykresy` (`charts`) / `Ustawienia` (`settings`) consistently across mobile and desktop authenticated views.
+- **Figma Clickable Prototype (initial wireframe):**
   - URL: `https://www.figma.com/design/ZXMgrrRULCNLwWOJKOUvhC/Wykresix?node-id=0-1`
   - File Key: `ZXMgrrRULCNLwWOJKOUvhC`
   - **Page 1 (`0:1`) Mobile:** 22 frames, flow starting point: `Strona główna (Landing + Cookies)` (`14:2`).

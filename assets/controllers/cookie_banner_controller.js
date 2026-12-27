@@ -1,6 +1,6 @@
 import { Controller } from '@hotwired/stimulus';
 
-class Cookie extends Controller {
+export default class Cookie extends Controller {
     static values = {
         url: String,
         cookieName: { type: String, default: 'wx_cookie_consent' },

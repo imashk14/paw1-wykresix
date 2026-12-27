@@ -1,0 +1,62 @@
+# Public layout & navigation
+app:
+    name: Wykresix
+    tagline: Gym progress tracker
+    copyright: '© 2026 Wykresix'
+    copyright_desktop: '© 2026 Wykresix — Gym progress tracker'
+
+nav:
+    lang_aria: 'Switch language'
+    theme_aria: 'Toggle light or dark theme'
+    theme_to_dark: 'Dark'
+    theme_to_light: 'Light'
+    login: 'Log in'
+    register: 'Sign up'
+    privacy: 'Privacy policy'
+    back_home: 'Back to home'
+
+# Landing page
+landing:
+    title: 'Wykresix — Home'
+    meta_description: 'Log weights, sets, and body weight one-handed between sets. Track your gym progress with clear charts.'
+    hero_title: 'Track your gym progress with clear charts'
+    hero_subtitle_mobile: 'Log weights, sets, and body weight one-handed between sets. Analyze trends and hit your training goals.'
+    hero_subtitle_desktop: 'Log weights, sets, and body weight in seconds between sets. Analyze long-term trends on interactive charts and achieve your training goals.'
+    cta_primary: 'Start for free'
+    cta_secondary: 'Log in'
+    chart_eyebrow: 'Interactive chart preview'
+    chart_title: 'Bench press (kg)'
+    chart_badge_mobile: '+15 KG / 8 WKS'
+    chart_badge_desktop: '85.0 KG · GOAL: 100 KG'
+    chart_goal_label: 'Goal: 100 kg'
+    chart_aria: 'Progress chart preview for bench press'
+    features_aria: 'Core features'
+    features_title_mobile: 'Why Wykresix?'
+    features_title_desktop: 'Key features'
+    feature_1_title: 'Variable tracking'
+    feature_1_body: 'Create custom metrics (Bench press, Squat, Deadlift, Body weight) and log entries in one tap.'
+    feature_2_title: 'Interactive charts'
+    feature_2_body: 'Compare date ranges, zoom into progress, and check the goal line to see your exact strength pace.'
+    feature_3_title: 'Goals and streaks'
+    feature_3_body: 'Set weight goals with estimated completion times, take on challenges, and stay consistent with training streaks.'
+
+# Cookie banner (GDPR)
+cookies:
+    aria: 'Cookie consent'
+    message: 'This site uses cookies to keep the app working properly and remember your preferences.'
+    reject: 'Reject'
+    accept: 'Accept'
+
+# Privacy policy
+privacy:
+    title: 'Privacy policy — Wykresix'
+    heading: 'Privacy policy'
+    intro: 'We respect your privacy. Wykresix stores only the data required to run your training log and remember your preferences.'
+    s1_title: '1. Data controller'
+    s1_body: 'Wykresix is a prototype web application created for the PAW1 course (group MBMKF).'
+    s2_title: '2. Data we collect'
+    s2_body: 'We process only the details you provide during registration (name, email) and the variables, observations, goals, and challenges you record.'
+    s3_title: '3. Cookies'
+    s3_body: 'We use essential session cookies and preference cookies for language (wx_locale), theme (wx_theme), and cookie consent (wx_cookie_consent).'
+    s4_title: '4. GDPR rights and account deletion'
+    s4_body: 'You can view, edit, and permanently delete your account together with all associated data in the app settings.'

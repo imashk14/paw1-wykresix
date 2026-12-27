@@ -1,0 +1,62 @@
+# Public layout & navigation
+app:
+    name: Wykresix
+    tagline: Dziennik postępów treningowych
+    copyright: '© 2026 Wykresix'
+    copyright_desktop: '© 2026 Wykresix — Dziennik postępów treningowych'
+
+nav:
+    lang_aria: 'Zmień język'
+    theme_aria: 'Przełącz motyw jasny lub ciemny'
+    theme_to_dark: 'Ciemny'
+    theme_to_light: 'Jasny'
+    login: 'Zaloguj się'
+    register: 'Zarejestruj się'
+    privacy: 'Polityka prywatności'
+    back_home: 'Wróć na stronę główną'
+
+# Landing page
+landing:
+    title: 'Wykresix - Strona główna'
+    meta_description: 'Zapisuj ciężary, serie i masę ciała jedną ręką między seriami. Analizuj postępy na siłowni na czytelnych wykresach.'
+    hero_title: 'Śledź postępy na siłowni na czytelnych wykresach'
+    hero_subtitle_mobile: 'Zapisuj ciężary, serie i masę ciała jedną ręką między seriami. Analizuj trendy i osiągaj swoje cele treningowe.'
+    hero_subtitle_desktop: 'Zapisuj ciężary, serie i masę ciała w kilka sekund między seriami. Analizuj długoterminowe trendy na interaktywnych wykresach i realizuj swoje cele treningowe.'
+    cta_primary: 'Rozpocznij za darmo'
+    cta_secondary: 'Zaloguj się'
+    chart_eyebrow: 'Podgląd interaktywnego wykresu'
+    chart_title: 'Wyciskanie na ławce (kg)'
+    chart_badge_mobile: '+15 KG / 8 TYG.'
+    chart_badge_desktop: '85,0 KG · CEL: 100 KG'
+    chart_goal_label: 'Cel: 100 kg'
+    chart_aria: 'Podgląd wykresu postępów dla wyciskania na ławce'
+    features_aria: 'Główne funkcje'
+    features_title_mobile: 'Dlaczego Wykresix?'
+    features_title_desktop: 'Najważniejsze funkcje'
+    feature_1_title: 'Śledzenie zmiennych'
+    feature_1_body: 'Twórz własne metryki (Wyciskanie na ławce, Przysiad, Martwy ciąg, Masa ciała) i dodawaj obserwacje jednym dotknięciem.'
+    feature_2_title: 'Interaktywne wykresy'
+    feature_2_body: 'Porównuj zakresy dat, przybliżaj postępy i sprawdzaj linię celu, aby dokładnie widzieć tempo rozwoju siły.'
+    feature_3_title: 'Cele i streaki'
+    feature_3_body: 'Ustawiaj cele wagowe z szacowanym czasem realizacji, podejmuj wyzwania i utrzymuj regularność dzięki licznikowi serii treningowych.'
+
+# Cookie banner (GDPR / RODO)
+cookies:
+    aria: 'Zgoda na pliki cookies'
+    message: 'Ta strona używa plików cookies w celu zapewnienia poprawnego działania aplikacji oraz zapamiętania Twoich preferencji.'
+    reject: 'Odrzuć'
+    accept: 'Akceptuj'
+
+# Privacy policy
+privacy:
+    title: 'Polityka prywatności — Wykresix'
+    heading: 'Polityka prywatności'
+    intro: 'Szanujemy Twoją prywatność. Wykresix przechowuje wyłącznie dane niezbędne do działania dziennika treningowego i zapamiętania Twoich preferencji.'
+    s1_title: '1. Administrator danych'
+    s1_body: 'Aplikacja Wykresix jest prototypem dydaktycznym przygotowanym w ramach przedmiotu PAW1 (grupa MBMKF).'
+    s2_title: '2. Zakres zbieranych danych'
+    s2_body: 'Przetwarzamy wyłącznie dane podane dobrowolnie podczas rejestracji (imię, e-mail) oraz wprowadzone przez Ciebie zmienne, obserwacje, cele i wyzwania treningowe.'
+    s3_title: '3. Pliki cookies'
+    s3_body: 'Używamy niezbędnych plików cookies sesji oraz plików przechowujących Twoje preferencje: język (wx_locale), motyw (wx_theme) oraz decyzję dotyczącą cookies (wx_cookie_consent).'
+    s4_title: '4. Prawa RODO i usuwanie konta'
+    s4_body: 'Masz prawo do wglądu, edycji oraz trwałego usunięcia swojego konta wraz ze wszystkimi powiązanymi danymi w ustawieniach aplikacji.'
